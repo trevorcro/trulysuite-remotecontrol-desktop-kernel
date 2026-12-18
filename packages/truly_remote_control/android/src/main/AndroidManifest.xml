@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Remote control of this phone by the person watching its shared screen
+     on a Truly call (RemoteControlService.kt; the user asked, 2026-10-25,
+     after All In One's). It does nothing until the user turns "Truly Suite
+     Remote Control" on in Accessibility settings, and is used only while
+     the user has allowed that person on that call. An app has it only by
+     depending on truly_remote_control: since 2026-10-26 (the user asked:
+     "create a separate app just for remote control") that is Truly Suite
+     Remote Control alone, never Truly One, for Google Play's Accessibility
+     policy. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application>
+        <service
+            android:name="com.trulysuite.truly_remote_control.RemoteControlService"
+            android:exported="false"
+            android:label="@string/truly_remote_control_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/truly_remote_control_service" />
+        </service>
+        <!-- How Truly One sends the allowed person's gestures to the service
+             above (RemoteControlBridge.kt, 2026-10-26). Exported so Truly One
+             can bind it; it obeys only an app signed with this app's key,
+             checked on every message. -->
+        <service
+            android:name="com.trulysuite.truly_remote_control.RemoteControlBridge"
+            android:exported="true"
+            tools:ignore="ExportedService" />
+    </application>
+</manifest>

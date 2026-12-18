@@ -1,0 +1,57 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Truly Suite Remote Control (the user asked, 2026-10-26: "remote
+         control - create a separate app just for remote control"). Its one
+         sensitive part is truly_remote_control's Accessibility service
+         (RemoteControlService: the pointer, taps, drags, scrolls, Back, Home
+         and Recents of the person allowed on a Truly call) and the bridge
+         Truly One sends those through (RemoteControlBridge, signature-checked).
+         Both are merged in from truly_remote_control's manifest. Google
+         Play's Accessibility policy wants a prominent disclosure and the
+         user's yes before Accessibility settings: lib/main.dart's first card.
+         No permission at all: no network (the gestures come from Truly One
+         on this phone; the call is Truly One's), no SMS, phone, contacts,
+         camera, microphone or location. -->
+    <application
+        android:label="Truly Suite Remote Control"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher">
+        <activity android:screenOrientation="portrait"
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <!-- Specifies an Android theme to apply to this Activity as soon as
+                 the Android process has started. This theme is visible to the user
+                 while the Flutter UI initializes. After that, this theme continues
+                 to determine the Window background behind the Flutter UI. -->
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <!-- Don't delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+    <!-- Required to query activities that can process text, see:
+         https://developer.android.com/training/package-visibility and
+         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
+
+         In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+    </queries>
+</manifest>

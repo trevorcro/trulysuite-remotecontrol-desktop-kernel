@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Remote control of this phone by the person watching its shared screen on a Truly call (RemoteControlService.kt). It acts only while the user has allowed that person on that call.
+     Since 2026-10-26 in Truly Suite Remote Control alone (the user asked: "create a separate app just for remote control"), and said plainly for Google Play's Accessibility API policy:
+     - isAccessibilityTool false: it is not a tool for people with disabilities, it is remote control (a declared, disclosed use).
+     - It reads nothing: no window content, no accessibility events (no accessibilityEventTypes), only gestures (canPerformGestures) and the pointer overlay. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagDefault"
+    android:canPerformGestures="true"
+    android:canRetrieveWindowContent="false"
+    android:description="@string/truly_remote_control_description"
+    android:isAccessibilityTool="false"
+    android:notificationTimeout="100"
+    android:summary="@string/truly_remote_control_summary" />

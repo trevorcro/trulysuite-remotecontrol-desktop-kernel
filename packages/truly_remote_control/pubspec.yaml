@@ -1,0 +1,24 @@
+name: truly_remote_control
+description: "Remote control of a phone's shared screen on a Truly call (the user asked, 2026-10-25, after All In One's RemoteControlService): an Android accessibility service that draws the viewer's mouse pointer and performs their taps, drags and scrolls. It does nothing until the user turns it on in Accessibility settings, and acts only while they have tapped Allow for that person on that call. An app opts in by depending on it (the accessibility service is declared here alone). Since 2026-10-26 (the user asked: \"create a separate app just for remote control\") that is Truly Suite Remote Control alone; Truly One drives it from outside through RemoteControlBridge (truly_remote_control_link)."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+
+flutter:
+  # The accessibility service (android/, TrulyRemoteControlPlugin.kt).
+  # Elsewhere a phone cannot be controlled ([TrulyRemoteControl.supported]).
+  plugin:
+    platforms:
+      android:
+        package: com.trulysuite.truly_remote_control
+        pluginClass: TrulyRemoteControlPlugin
