@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The app's own names override truly_remote_control's, so the name in
+         Accessibility settings is the store name. -->
+    <string name="truly_remote_control_label">Remote Desk Server by Truly</string>
+    <string name="truly_remote_control_description">Remote Desk Server by Truly uses this Accessibility service to let the person you are sharing your screen with on a Truly One call control this phone: it draws their pointer on your screen and performs their taps, drags, scrolls and the Back, Home and Recents buttons. It acts only after you tap Allow for that person on that call, and stops when you tap Stop, when the call ends, or when you turn it off here. It does not read what is on your screen, does not collect or send any data, and does nothing on its own.</string>
+</resources>

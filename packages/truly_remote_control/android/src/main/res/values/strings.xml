@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="truly_remote_control_label">Truly Suite Remote Control</string>
+    <string name="truly_remote_control_label">Remote Desk Server by Truly</string>
     <!-- Said plainly for Google Play's Accessibility policy (2026-10-26): what it does, when, what it does not do. -->
     <string name="truly_remote_control_summary">Lets the person you share your screen with on a Truly One call move a pointer and tap on this phone, only after you tap Allow.</string>
-    <string name="truly_remote_control_description">Truly Suite Remote Control uses this Accessibility service to let the person you are sharing your screen with on a Truly One call control this phone: it draws their pointer on your screen and performs their taps, drags, scrolls and the Back, Home and Recents buttons. It acts only after you tap Allow for that person on that call, and stops when you tap Stop, when the call ends, or when you turn it off here. It does not read what is on your screen, does not collect or send any data, and does nothing on its own.</string>
+    <string name="truly_remote_control_description">Remote Desk Server by Truly uses this Accessibility service to let the person you are sharing your screen with on a Truly One call control this phone: it draws their pointer on your screen and performs their taps, drags, scrolls and the Back, Home and Recents buttons. It acts only after you tap Allow for that person on that call, and stops when you tap Stop, when the call ends, or when you turn it off here. It does not read what is on your screen, does not collect or send any data, and does nothing on its own.</string>
 </resources>

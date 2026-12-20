@@ -12,8 +12,9 @@
          on this phone; the call is Truly One's), no SMS, phone, contacts,
          camera, microphone or location. -->
     <application
-        android:label="Truly Suite Remote Control"
+        android:label="Remote Desk Server by Truly"
         android:name="${applicationName}"
+        android:hasFragileUserData="true"
         android:icon="@mipmap/ic_launcher">
         <activity android:screenOrientation="portrait"
             android:name=".MainActivity"
